@@ -1,6 +1,6 @@
 `baton-google-bigquery` is a connector for Google BigQuery built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the Google API to sync data about users.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 
 # Getting Started
 
@@ -22,13 +22,12 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_CREDENTIALS_JSON_FILE_PATH=./pathOfServiceKey.json public.ecr.aws/conductorone/baton-google-bigquery:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-google-bigquery/cmd/baton-google-bigquery@main
 
 BATON_CREDENTIALS_JSON_FILE_PATH=./pathOfServiceKey.json
